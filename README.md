@@ -95,11 +95,11 @@ Month-to-month contract customers churn at a much higher rate than yearly or two
 
 ## Results
 
-| Model               | Accuracy   | Precision  | Recall     | F1     | ROC AUC    |
-
-| Logistic Regression | 0.7402     | 0.5069     | **0.7888** | 0.6172 | **0.8420** |
-| Random Forest       | **0.7977** | **0.6519** | 0.5107     | 0.5727 | 0.8279     |
-| XGBoost             | 0.7587     | 0.5366     | 0.6658     | 0.5943 | 0.8181     |
+| Model | Accuracy | Precision | Recall | F1 | ROC AUC |
+|---|---|---|---|---|---|
+| Logistic Regression | 0.7402 | 0.5069 | **0.7888** | 0.6172 | **0.8420** |
+| Random Forest | **0.7977** | **0.6519** | 0.5107 | 0.5727 | 0.8279 |
+| XGBoost | 0.7587 | 0.5366 | 0.6658 | 0.5943 | 0.8181 |
 
 **Best model: Logistic Regression** - highest recall (0.79) and ROC AUC (0.842).
 
@@ -115,11 +115,11 @@ For a churn problem, recall is the most important metric. Missing a churner that
 
 Logistic Regression missed 79 churners (false negatives). Comparing their average feature values against all actual churners:
 
-|                 | Missed Churners | All Churners |
-
-| Tenure          | 29.03 months    | 16.46 months |
-| Monthly Charges | $59.15          | $72.77       |
-| Total Charges   | $2,350.92       | $1,400.72    |
+| | Missed Churners | All Churners |
+|---|---|---|
+| Tenure | 29.03 months | 16.46 months |
+| Monthly Charges | $59.15 | $72.77 |
+| Total Charges | $2,350.92 | $1,400.72 |
 
 **The model has a blind spot: long-term, lower-spending customers.** These customers have been around longer and pay less per month. The model associates them with loyalty rather than churn risk. A telco would likely not flag these customers as a risk, as it make them particularly valuable to catch.
 
