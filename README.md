@@ -6,7 +6,7 @@ Predicting whether a telecom customer will leave using logistic regression, rand
 
 ## Problem & Why It Matters
 
-Customer churn is one of the most expensive problems in telecom. Acquiring a new customer costs significantly more than retaining an existing one. Identifying customers' likelyhood of leaving before they do, gives a business the window to intervene with retention offers.
+Customer churn is one of the most expensive problems in telecom. Acquiring a new customer costs significantly more than retaining an existing one. Identifying customers' likelihood of leaving before they do gives a business the window to intervene with retention offers.
 
 This project builds a binary classification pipeline to predict churn (Yes/No) from customer account data, and evaluates models using metrics that actually matter for this problem: recall and ROC AUC, not just accuracy.
 
@@ -45,18 +45,23 @@ telco-churn-ml/
 
 ## How to Run
 
+Requires Python 3.11 or newer. On macOS, XGBoost also needs OpenMP: run `brew install libomp` first.
+
 ```bash
 # Clone the repo
 git clone https://github.com/muzammil-73/telco-churn-ml
 cd telco-churn-ml
 
 # Create and activate virtual environment
-python -m venv .venv
-.venv\Scripts\activate       # Windows
+python3 -m venv .venv
 source .venv/bin/activate    # Mac/Linux
+# .venv\Scripts\activate     # Windows (use "python" instead of "python3")
 
 # Install dependencies
 pip install -r requirements.txt
+
+# Open the notebooks
+jupyter notebook notebooks/
 ```
 
 Then run the notebooks in order:
@@ -97,13 +102,13 @@ Month-to-month contract customers churn at a much higher rate than yearly or two
 
 | Model | Accuracy | Precision | Recall | F1 | ROC AUC |
 |---|---|---|---|---|---|
-| Logistic Regression | 0.7402 | 0.5069 | **0.7888** | 0.6172 | **0.8420** |
-| Random Forest | **0.7977** | **0.6519** | 0.5107 | 0.5727 | 0.8279 |
+| Logistic Regression | 0.7402 | 0.5069 | **0.7888** | 0.6172 | **0.8421** |
+| Random Forest | **0.7970** | **0.6583** | 0.4893 | 0.5613 | 0.8263 |
 | XGBoost | 0.7587 | 0.5366 | 0.6658 | 0.5943 | 0.8181 |
 
 **Best model: Logistic Regression** - highest recall (0.79) and ROC AUC (0.842).
 
-For a churn problem, recall is the most important metric. Missing a churner that leaves is more costly than sending a retention offer to someone wasn't about to leave anyway. Logistic Regression with `class_weight='balanced'` catches the most churners despite a simple model.
+For a churn problem, recall is the most important metric. Missing a churner that leaves is more costly than sending a retention offer to someone who wasn't about to leave anyway. Logistic Regression with `class_weight='balanced'` catches the most churners despite a simple model.
 
 ![Confusion Matrices](images/confusion_matrices.png)
 
@@ -121,9 +126,9 @@ Logistic Regression missed 79 churners (false negatives). Comparing their averag
 | Monthly Charges | $59.15 | $72.77 |
 | Total Charges | $2,350.92 | $1,400.72 |
 
-**The model has a blind spot: long-term, lower-spending customers.** These customers have been around longer and pay less per month. The model associates them with loyalty rather than churn risk. A telco would likely not flag these customers as a risk, as it make them particularly valuable to catch.
+**The model has a blind spot: long-term, lower-spending customers.** These customers have been around longer and pay less per month. The model associates them with loyalty rather than churn risk. A telco would likely not flag these customers as a risk, which makes them particularly valuable to catch.
 
-**On false positives:** The 287 customers flagged as churn risk who hadn't churned yet may not be of all wrong predictions. Given that the dataset is a snapshot in time, some of these customers may be genuine future churners detected early the model. Acting on false positives with retention offers is low cost compared to losing the customer entirely.
+**On false positives:** The 287 customers flagged as churn risk who hadn't churned yet may not all be wrong predictions. Given that the dataset is a snapshot in time, some of these customers may be genuine future churners detected early by the model. Acting on false positives with retention offers is low cost compared to losing the customer entirely.
 
 ---
 
@@ -164,3 +169,9 @@ Customers on long-term contracts with add-on services are the most loyal. Custom
 - scikit-learn
 - XGBoost
 - matplotlib, seaborn
+
+---
+
+## License
+
+The code is released under the [MIT License](LICENSE). The dataset is IBM's Telco Customer Churn sample, linked above.
